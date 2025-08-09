@@ -111,6 +111,17 @@ let currentQuestionIndex = 0;
 let totalScore = 0;
 let maxPossibleScore = 0;
 let musicPlaying = false;
+let shuffledQuestions = [];
+
+// Utility function to shuffle array
+function shuffleArray(array) {
+    const shuffled = [...array];
+    for (let i = shuffled.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+    }
+    return shuffled;
+}
 
 // DOM Elements
 const sections = {
@@ -228,6 +239,21 @@ function startQuiz() {
     currentQuestionIndex = 0;
     totalScore = 0;
     
+    // Shuffle questions for variety
+    shuffledQuestions = shuffleArray(quizData);
+    
+    // Also shuffle answers within each question
+    shuffledQuestions = shuffledQuestions.map(question => ({
+        ...question,
+        answers: shuffleArray(question.answers)
+    }));
+    
+    // Recalculate max possible score based on shuffled questions
+    maxPossibleScore = shuffledQuestions.reduce((total, question) => {
+        const maxQuestionScore = Math.max(...question.answers.map(answer => answer.points));
+        return total + maxQuestionScore;
+    }, 0);
+    
     // Switch to quiz section
     switchSection('quiz');
     
@@ -248,16 +274,16 @@ function switchSection(targetSection) {
 }
 
 function loadQuestion() {
-    if (currentQuestionIndex >= quizData.length) {
+    if (currentQuestionIndex >= shuffledQuestions.length) {
         showResults();
         return;
     }
     
-    const currentQuestion = quizData[currentQuestionIndex];
+    const currentQuestion = shuffledQuestions[currentQuestionIndex];
     
     // Update progress
     elements.currentQuestion.textContent = currentQuestionIndex + 1;
-    const progressPercentage = ((currentQuestionIndex + 1) / quizData.length) * 100;
+    const progressPercentage = ((currentQuestionIndex + 1) / shuffledQuestions.length) * 100;
     elements.progressFill.style.width = progressPercentage + '%';
     
     // Load question text
@@ -414,14 +440,24 @@ function restartQuiz() {
 
 function shareResult() {
     const score = localStorage.getItem('rakhiCompatibilityScore') || '0';
-    const shareText = `🎭 I just took the Rakhi Compatibility Test and scored ${score}%! Find out how well you know your sibling too! #RakshaBindhan #SiblingLove`;
+    
+    // Get the deployed URL - check if we're on a replit.app domain or use current location
+    const deployedUrl = window.location.hostname.includes('replit.app') 
+        ? window.location.href 
+        : `https://${window.location.hostname.split('.')[0]}.replit.app`;
+    
+    const shareText = `🎭 I just took the Rakhi Compatibility Test and scored ${score}%! Find out how well you know your sibling too! 
+
+Try it yourself: ${deployedUrl}
+
+#RakshaBindhan #SiblingLove #RakhiTest`;
     
     // Check if Web Share API is supported
     if (navigator.share) {
         navigator.share({
             title: 'Rakhi Compatibility Test',
             text: shareText,
-            url: window.location.href
+            url: deployedUrl
         }).catch((error) => {
             console.log('Error sharing:', error);
             fallbackShare(shareText);

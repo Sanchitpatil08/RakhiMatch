@@ -18,6 +18,7 @@ Preferred communication style: Simple, everyday language.
 
 ### State Management
 - **Quiz Data Structure** - Questions and answers stored in JavaScript objects with point-based scoring system
+- **Question Randomization** - Each quiz session shuffles both question order and answer choices for variety
 - **LocalStorage Integration** - Persistent storage for quiz results to maintain state across page refreshes
 - **Score Calculation Logic** - Percentage-based scoring with predefined thresholds for result categories
 
@@ -32,6 +33,7 @@ Preferred communication style: Simple, everyday language.
 - **Visual Effects** - Confetti animations and floating decorative elements
 - **Font Integration** - Google Fonts (Baloo 2) for festive typography
 - **Icon System** - Font Awesome icons combined with emoji decorations
+- **Social Sharing** - Native web share API with deployed URL inclusion for result sharing
 
 ### Performance Optimizations
 - **CSS-Only Animations** - Hardware-accelerated transitions and effects
