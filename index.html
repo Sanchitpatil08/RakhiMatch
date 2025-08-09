@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rakhi Compatibility Test</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Background decorations -->
+    <div class="background-decorations">
+        <div class="decoration rakhi-1">🎭</div>
+        <div class="decoration rakhi-2">🍬</div>
+        <div class="decoration rakhi-3">🧵</div>
+        <div class="decoration rakhi-4">🎨</div>
+        <div class="decoration rakhi-5">💝</div>
+        <div class="decoration rakhi-6">🌟</div>
+    </div>
+
+    <!-- Music Toggle Button -->
+    <button id="musicToggle" class="music-toggle">
+        <i class="fas fa-music"></i>
+    </button>
+
+    <!-- Confetti Container -->
+    <div id="confetti-container"></div>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Landing Page -->
+        <section id="landing" class="section active">
+            <div class="landing-content">
+                <div class="title-container">
+                    <h1 class="main-title">
+                        <span class="rakhi-icon">🎭</span>
+                        Rakhi Compatibility Test
+                        <span class="rakhi-icon">🎭</span>
+                    </h1>
+                    <p class="subtitle">Find out how well you and your sibling really know each other!</p>
+                </div>
+                
+                <div class="decorative-elements">
+                    <div class="sweet-icon">🍬</div>
+                    <div class="thread-icon">🧵</div>
+                    <div class="gift-icon">💝</div>
+                </div>
+
+                <button id="startQuiz" class="start-btn">
+                    <span>Start Quiz</span>
+                    <i class="fas fa-arrow-right"></i>
+                </button>
+
+                <div class="festival-greeting">
+                    <p>🌟 Happy Raksha Bandhan! 🌟</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Quiz Section -->
+        <section id="quiz" class="section">
+            <div class="quiz-header">
+                <div class="progress-container">
+                    <div class="progress-text">
+                        Question <span id="currentQuestion">1</span> of <span id="totalQuestions">10</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div id="progressFill" class="progress-fill"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="quiz-content">
+                <div class="question-container">
+                    <h2 id="questionText" class="question-text"></h2>
+                    <div id="answersContainer" class="answers-container"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Results Section -->
+        <section id="results" class="section">
+            <div class="results-content">
+                <div class="score-container">
+                    <h2 class="results-title">Your Compatibility Score</h2>
+                    <div class="score-circle">
+                        <div class="score-number">
+                            <span id="scoreDisplay">0</span>%
+                        </div>
+                    </div>
+                    <div id="compatibilityTitle" class="compatibility-title"></div>
+                </div>
+
+                <div class="result-message">
+                    <div id="greetingMessage" class="greeting-message"></div>
+                    <div id="siblingDare" class="sibling-dare"></div>
+                </div>
+
+                <div class="action-buttons">
+                    <button id="retakeQuiz" class="action-btn primary">
+                        <i class="fas fa-redo"></i>
+                        Retake Quiz
+                    </button>
+                    <button id="shareResult" class="action-btn secondary">
+                        <i class="fas fa-share"></i>
+                        Share Result
+                    </button>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Hidden Audio Element -->
+    <audio id="backgroundMusic" loop>
+        <source src="data:audio/wav;base64,UklGRnoGAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQoGAACBhYqFbF1fdJivrJBhNjVgodDbq2EcBj+a2/LDciUFLIHO8tiJNwgZaLvt559NEAxQp+PwtmMcBjiR1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmAXBjuT3/LNeSsFJXfH8N2QQAoUXrTp66hVFApGn+DyvmAXBjuT3/LNeSsFJXfH8N2QQAoUXrTp66hVFApGn+DyvmAXBjuT3/LNeSsFJXfH8N2QQAoUXrTp66hVFApGn+DyvmAXBjuT3/LNeSsFJXfH8N2QQAoUXrTp66hVFApGn+DyvmAXBjuT3/LNeSsFJXfH8N2QQAoUXrTp66hVFApGn+DyvmAXBjuT3/LNeSsFJXfH8N2QQAoUXrTp66hVFApGn+DyvmAXBjuT3/LNeSsFJXfH8N2QQAoUXrTp66hVFApGn+DyvmAXBjuT3/LNeSsFJXfH8N2QQAoUXrTp66hVFApGn+DyvmAXBjuT3/LNeSsFJXfH8N2QQAoUXrTp66hVFApGn+DyvmAXBjuT3/LNeSsFJXfH8N2QQAoUXrTp66hVFApGn+DyvmAXBjuT3/LNeSsFJXfH8N2QQAoUXrTp66hVFApGn+DyvmAXBjuT3/LNeSsFJXfH8N2QQAoUXrTp66hVFApGn+DyvmAXBjuT3/LNeSsFJXfH8N2QQAoUXrTp66hVFApGn+DyvmAXBjuT3/LNeSsFJXfH8N2QQAoUXrTp66hVFApGn+DyvmAXBjuT3/LNeSsFJXfH8N2QQAoUXrTp66hVFApGn+DyvmAXBjuT3/LNeSsFJXfH8N2QQAoUXrTp66hVFApGn+DyvmAXBjuT3/LNeSsFJXfH8N2QQAoUXrTp66hVFApGn+DyvmAXBjuT3/LNeSsF" type="audio/wav">
+    </audio>
+
+    <script src="script.js"></script>
+</body>
+</html>
