@@ -624,7 +624,7 @@ Try it yourself: https://rakhimatch.netlify.app/
         navigator.share({
             title: 'Rakhi Compatibility Test',
             text: shareText,
-            url: https://rakhimatch.netlify.app
+            url: deployedUrl
         }).catch((error) => {
             console.log('Error sharing:', error);
             fallbackShare(shareText);
