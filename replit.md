@@ -17,8 +17,9 @@ Preferred communication style: Simple, everyday language.
 - **Mobile-First Responsive Design** - CSS media queries ensure optimal experience across devices
 
 ### State Management
-- **Quiz Data Structure** - Questions and answers stored in JavaScript objects with point-based scoring system
-- **Question Randomization** - Each quiz session shuffles both question order and answer choices for variety
+- **Dynamic Question Generation** - Template-based system generates unique question sets for each quiz session
+- **Question Categories** - 5 categories (food, entertainment, personality, dreams, habits) with multiple question variants
+- **Answer Randomization** - Both question selection and answer order are randomized for maximum variety
 - **LocalStorage Integration** - Persistent storage for quiz results to maintain state across page refreshes
 - **Score Calculation Logic** - Percentage-based scoring with predefined thresholds for result categories
 

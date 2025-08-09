@@ -1,96 +1,185 @@
-// Quiz Questions and Configuration
-const quizData = [
+// Question Generation Templates
+const questionTemplates = [
     {
-        question: "What's your sibling's favorite comfort food?",
-        answers: [
-            { text: "Mom's homemade dal and rice", points: 10 },
-            { text: "Pizza and ice cream", points: 7 },
-            { text: "Street food like chaat", points: 8 },
-            { text: "Chocolate and cookies", points: 6 }
+        category: "food",
+        questions: [
+            "What's your sibling's favorite comfort food?",
+            "Which snack does your sibling secretly hoard?",
+            "What's the first thing your sibling eats when hungry?",
+            "Which cuisine does your sibling crave most?",
+            "What's your sibling's guilty food pleasure?"
+        ],
+        answerSets: [
+            [
+                { text: "Mom's homemade dal and rice", points: 10 },
+                { text: "Pizza and ice cream", points: 7 },
+                { text: "Street food like chaat", points: 8 },
+                { text: "Chocolate and cookies", points: 6 }
+            ],
+            [
+                { text: "Chips and namkeen", points: 9 },
+                { text: "Sweets and mithai", points: 10 },
+                { text: "Fruits and nuts", points: 6 },
+                { text: "Instant noodles", points: 8 }
+            ],
+            [
+                { text: "Leftover curry with bread", points: 10 },
+                { text: "Quick sandwich", points: 7 },
+                { text: "Cereal or oats", points: 6 },
+                { text: "Anything from the fridge", points: 8 }
+            ]
         ]
     },
     {
-        question: "Which movie genre does your sibling secretly love?",
-        answers: [
-            { text: "Romantic comedies", points: 8 },
-            { text: "Horror movies", points: 6 },
-            { text: "Action thrillers", points: 7 },
-            { text: "Animated films", points: 10 }
+        category: "entertainment",
+        questions: [
+            "Which movie genre does your sibling secretly love?",
+            "What's your sibling's favorite way to spend weekends?",
+            "Which type of content does your sibling binge-watch?",
+            "What's your sibling's go-to entertainment when bored?",
+            "Which social media platform is your sibling most addicted to?"
+        ],
+        answerSets: [
+            [
+                { text: "Romantic comedies", points: 8 },
+                { text: "Horror movies", points: 6 },
+                { text: "Action thrillers", points: 7 },
+                { text: "Animated films", points: 10 }
+            ],
+            [
+                { text: "Sleeping until noon", points: 9 },
+                { text: "Hanging out with friends", points: 8 },
+                { text: "Watching Netflix all day", points: 10 },
+                { text: "Playing games", points: 7 }
+            ],
+            [
+                { text: "Instagram reels and stories", points: 10 },
+                { text: "YouTube videos", points: 8 },
+                { text: "WhatsApp status and chats", points: 9 },
+                { text: "TikTok and short videos", points: 7 }
+            ]
         ]
     },
     {
-        question: "What's your sibling's biggest fear?",
-        answers: [
-            { text: "Cockroaches and lizards", points: 9 },
-            { text: "Being alone in the dark", points: 7 },
-            { text: "Heights and roller coasters", points: 8 },
-            { text: "Running out of phone battery", points: 10 }
+        category: "personality",
+        questions: [
+            "What's your sibling's biggest fear?",
+            "How does your sibling act when they're angry?",
+            "What's your sibling's biggest weakness?",
+            "How does your sibling handle compliments?",
+            "What's your sibling's reaction to surprises?"
+        ],
+        answerSets: [
+            [
+                { text: "Cockroaches and lizards", points: 9 },
+                { text: "Being alone in the dark", points: 7 },
+                { text: "Heights and roller coasters", points: 8 },
+                { text: "Running out of phone battery", points: 10 }
+            ],
+            [
+                { text: "Silent treatment for hours", points: 10 },
+                { text: "Dramatic outbursts", points: 7 },
+                { text: "Passive-aggressive comments", points: 8 },
+                { text: "Immediately forgives and forgets", points: 6 }
+            ],
+            [
+                { text: "Can't resist buying unnecessary things", points: 8 },
+                { text: "Procrastinates until the last minute", points: 10 },
+                { text: "Gets emotional during movies", points: 7 },
+                { text: "Eats the last piece of everything", points: 9 }
+            ]
         ]
     },
     {
-        question: "How does your sibling act when they're angry?",
-        answers: [
-            { text: "Silent treatment for hours", points: 10 },
-            { text: "Dramatic outbursts", points: 7 },
-            { text: "Passive-aggressive comments", points: 8 },
-            { text: "Immediately forgives and forgets", points: 6 }
+        category: "dreams",
+        questions: [
+            "What's your sibling's dream vacation destination?",
+            "What would your sibling do if they won the lottery?",
+            "What's your sibling's biggest life goal?",
+            "Which superpower would your sibling choose?",
+            "What's your sibling's idea of a perfect day?"
+        ],
+        answerSets: [
+            [
+                { text: "A peaceful mountain retreat", points: 8 },
+                { text: "Exploring European cities", points: 9 },
+                { text: "Beach resort with water sports", points: 7 },
+                { text: "Adventure camping in the wilderness", points: 6 }
+            ],
+            [
+                { text: "Buy a house for the family", points: 10 },
+                { text: "Travel the world immediately", points: 7 },
+                { text: "Invest everything wisely", points: 8 },
+                { text: "Throw the biggest party ever", points: 6 }
+            ],
+            [
+                { text: "Making parents proud", points: 10 },
+                { text: "Becoming financially independent", points: 8 },
+                { text: "Finding true love", points: 7 },
+                { text: "Traveling to every country", points: 6 }
+            ]
         ]
     },
     {
-        question: "What's your sibling's dream vacation destination?",
-        answers: [
-            { text: "A peaceful mountain retreat", points: 8 },
-            { text: "Exploring European cities", points: 9 },
-            { text: "Beach resort with water sports", points: 7 },
-            { text: "Adventure camping in the wilderness", points: 6 }
-        ]
-    },
-    {
-        question: "Which social media platform is your sibling most addicted to?",
-        answers: [
-            { text: "Instagram for the stories", points: 10 },
-            { text: "YouTube for endless videos", points: 8 },
-            { text: "WhatsApp for family groups", points: 9 },
-            { text: "TikTok for funny reels", points: 7 }
-        ]
-    },
-    {
-        question: "What's your sibling's biggest weakness?",
-        answers: [
-            { text: "Can't resist buying unnecessary things", points: 8 },
-            { text: "Procrastinates until the last minute", points: 10 },
-            { text: "Gets emotional during movies", points: 7 },
-            { text: "Eats the last piece of everything", points: 9 }
-        ]
-    },
-    {
-        question: "How does your sibling handle compliments?",
-        answers: [
-            { text: "Blushes and denies everything", points: 10 },
-            { text: "Says 'I know' confidently", points: 6 },
-            { text: "Immediately returns the compliment", points: 8 },
-            { text: "Laughs it off awkwardly", points: 7 }
-        ]
-    },
-    {
-        question: "What's your sibling's secret talent?",
-        answers: [
-            { text: "Can mimic anyone's voice perfectly", points: 9 },
-            { text: "Makes amazing midnight snacks", points: 10 },
-            { text: "Remembers every family gossip detail", points: 8 },
-            { text: "Can solve any technical problem", points: 7 }
-        ]
-    },
-    {
-        question: "What would your sibling do if they won the lottery?",
-        answers: [
-            { text: "Buy a house for the family", points: 10 },
-            { text: "Travel the world immediately", points: 7 },
-            { text: "Invest everything wisely", points: 8 },
-            { text: "Throw the biggest party ever", points: 6 }
+        category: "habits",
+        questions: [
+            "What's your sibling's secret talent?",
+            "What's your sibling's morning routine like?",
+            "How does your sibling deal with stress?",
+            "What's your sibling's shopping habit?",
+            "How does your sibling make important decisions?"
+        ],
+        answerSets: [
+            [
+                { text: "Can mimic anyone's voice perfectly", points: 9 },
+                { text: "Makes amazing midnight snacks", points: 10 },
+                { text: "Remembers every family gossip detail", points: 8 },
+                { text: "Can solve any technical problem", points: 7 }
+            ],
+            [
+                { text: "Struggles to wake up early", points: 10 },
+                { text: "Has a perfect routine", points: 6 },
+                { text: "Rushes everything last minute", points: 8 },
+                { text: "Checks phone first thing", points: 9 }
+            ],
+            [
+                { text: "Talks to friends or family", points: 9 },
+                { text: "Listens to music", points: 8 },
+                { text: "Eats comfort food", points: 10 },
+                { text: "Goes for a walk", points: 7 }
+            ]
         ]
     }
 ];
+
+// Function to generate random questions
+function generateRandomQuestions(count = 10) {
+    const generatedQuestions = [];
+    const usedQuestions = new Set();
+    
+    while (generatedQuestions.length < count && generatedQuestions.length < 25) {
+        // Pick a random category
+        const randomCategory = questionTemplates[Math.floor(Math.random() * questionTemplates.length)];
+        
+        // Pick a random question from that category
+        const randomQuestionIndex = Math.floor(Math.random() * randomCategory.questions.length);
+        const question = randomCategory.questions[randomQuestionIndex];
+        
+        // Avoid duplicate questions
+        if (usedQuestions.has(question)) continue;
+        usedQuestions.add(question);
+        
+        // Pick a random answer set from that category
+        const randomAnswerSet = randomCategory.answerSets[Math.floor(Math.random() * randomCategory.answerSets.length)];
+        
+        generatedQuestions.push({
+            question: question,
+            answers: shuffleArray([...randomAnswerSet])
+        });
+    }
+    
+    return generatedQuestions;
+}
 
 // Sibling Dares
 const siblingDares = [
@@ -148,11 +237,7 @@ const elements = {
     confettiContainer: document.getElementById('confetti-container')
 };
 
-// Calculate max possible score
-maxPossibleScore = quizData.reduce((total, question) => {
-    const maxQuestionScore = Math.max(...question.answers.map(answer => answer.points));
-    return total + maxQuestionScore;
-}, 0);
+// Max possible score will be calculated dynamically when quiz starts
 
 // Initialize the app
 document.addEventListener('DOMContentLoaded', function() {
@@ -162,7 +247,7 @@ document.addEventListener('DOMContentLoaded', function() {
 });
 
 function initializeApp() {
-    elements.totalQuestions.textContent = quizData.length;
+    elements.totalQuestions.textContent = "10"; // Always 10 questions
     
     // Set initial music volume
     elements.backgroundMusic.volume = 0.3;
@@ -239,16 +324,10 @@ function startQuiz() {
     currentQuestionIndex = 0;
     totalScore = 0;
     
-    // Shuffle questions for variety
-    shuffledQuestions = shuffleArray(quizData);
+    // Generate fresh random questions for this session
+    shuffledQuestions = generateRandomQuestions(10);
     
-    // Also shuffle answers within each question
-    shuffledQuestions = shuffledQuestions.map(question => ({
-        ...question,
-        answers: shuffleArray(question.answers)
-    }));
-    
-    // Recalculate max possible score based on shuffled questions
+    // Calculate max possible score based on generated questions
     maxPossibleScore = shuffledQuestions.reduce((total, question) => {
         const maxQuestionScore = Math.max(...question.answers.map(answer => answer.points));
         return total + maxQuestionScore;
