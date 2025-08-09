@@ -1,0 +1,62 @@
+Build me a fun and colorful Raksha Bandhan-themed web app called "Rakhi Compatibility Test". 
+It should be a single-page quiz app with HTML, CSS, and JavaScript (no backend). 
+The goal: Users answer 8–10 multiple choice questions about their sibling, and the app calculates a playful "compatibility score" with a funny result.
+
+### Requirements:
+1. **Theme & Style**
+   - Use Raksha Bandhan-themed colors: warm yellows, reds, golds, pinks.
+   - Include rakhi illustrations, sweets, and threads as decorative icons (can use free PNGs or emojis).
+   - Use a festive Google Font like 'Baloo 2' or similar.
+   - Smooth animations and transitions between sections.
+
+2. **App Structure**
+   - **Landing Page**
+     - Title: "Rakhi Compatibility Test"
+     - Subtitle: "Find out how well you and your sibling really know each other!"
+     - "Start Quiz" button (large, animated hover effect).
+   - **Quiz Section**
+     - 8–10 multiple choice questions.
+     - Each question has 4 answer buttons.
+     - Progress bar or text like "Question X of Y".
+     - When a user clicks an answer, move to the next question with a fade/slide animation.
+   - **Result Section**
+     - Shows compatibility score as a percentage with a counter animation.
+     - Shows a funny sibling title based on the score:
+       - >80% = "Partners in Crime 💥"
+       - 50–80% = "Sibling Frenemies 😂"
+       - <50% = "Sweet & Salty Duo 🍭"
+     - A Raksha Bandhan greeting message.
+     - "Retake Quiz" button.
+     - "Share Result" button (generates an image or shares via navigator.share if on mobile).
+
+3. **Logic**
+   - Store quiz questions & answer scores in a JavaScript object.
+   - Each answer adds a set number of points to the score.
+   - At the end, calculate percentage = (score / maxPossibleScore) * 100.
+   - Use CSS animations for:
+     - Landing page fade-in.
+     - Question slide transitions.
+     - Result score counter animation.
+   - Store score in `localStorage` so that if page refreshes after results, they can still see their result.
+
+4. **Extra Fun**
+   - Add festive background music (muted by default with a toggle button).
+   - Add random "Sibling Dares" at the end like:
+     - "Send them a funny selfie now"
+     - "Make them chai today"
+     - "Let them win the next fight"
+   - Make it fully responsive for mobile users.
+
+5. **File Structure**
+   - `index.html` — contains main layout.
+   - `style.css` — all styling, colors, animations.
+   - `script.js` — quiz logic, event handling, animations.
+   - Assets folder for icons/images (use placeholder images if needed).
+
+6. **UI Notes**
+   - Make buttons large and tappable on mobile.
+   - Use festive hover effects (e.g., confetti, glow).
+   - Progress bar fills with gradient from red to gold.
+   - Compatibility score should count up from 0 to final score with smooth animation.
+
+Build it so that when I open `index.html` in the browser, the full app works without any extra setup.
