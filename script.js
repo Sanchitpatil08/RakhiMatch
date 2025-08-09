@@ -219,6 +219,58 @@ const sections = {
     results: document.getElementById('results')
 };
 
+// Fun interactive functions
+function createMagicalParticles(element) {
+    for (let i = 0; i < 8; i++) {
+        setTimeout(() => {
+            const particle = document.createElement('div');
+            particle.className = 'magical-particles';
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.animationDelay = Math.random() * 2 + 's';
+            element.appendChild(particle);
+            
+            setTimeout(() => {
+                if (particle.parentNode) {
+                    particle.parentNode.removeChild(particle);
+                }
+            }, 3000);
+        }, i * 100);
+    }
+}
+
+function addFloatingHearts(container) {
+    for (let i = 0; i < 5; i++) {
+        setTimeout(() => {
+            const heart = document.createElement('div');
+            heart.className = 'floating-heart';
+            heart.innerHTML = ['💖', '💝', '💕', '🧡', '💛'][Math.floor(Math.random() * 5)];
+            heart.style.left = Math.random() * 100 + '%';
+            heart.style.animationDelay = Math.random() * 2 + 's';
+            container.appendChild(heart);
+            
+            setTimeout(() => {
+                if (heart.parentNode) {
+                    heart.parentNode.removeChild(heart);
+                }
+            }, 4000);
+        }, i * 200);
+    }
+}
+
+function addBounceEffect(element) {
+    element.classList.add('bounce-element');
+    setTimeout(() => {
+        element.classList.remove('bounce-element');
+    }, 2000);
+}
+
+function addShakeEffect(element) {
+    element.classList.add('shake-element');
+    setTimeout(() => {
+        element.classList.remove('shake-element');
+    }, 800);
+}
+
 const elements = {
     startBtn: document.getElementById('startQuiz'),
     musicToggle: document.getElementById('musicToggle'),
@@ -296,10 +348,35 @@ function createBackgroundMusic() {
 }
 
 function setupEventListeners() {
-    elements.startBtn.addEventListener('click', startQuiz);
-    elements.musicToggle.addEventListener('click', toggleMusic);
-    elements.retakeQuiz.addEventListener('click', restartQuiz);
-    elements.shareResult.addEventListener('click', shareResult);
+    elements.startBtn.addEventListener('click', () => {
+        addBounceEffect(elements.startBtn);
+        createMagicalParticles(elements.startBtn);
+        setTimeout(startQuiz, 300);
+    });
+    
+    elements.musicToggle.addEventListener('click', () => {
+        addShakeEffect(elements.musicToggle);
+        toggleMusic();
+    });
+    
+    elements.retakeQuiz.addEventListener('click', () => {
+        addBounceEffect(elements.retakeQuiz);
+        setTimeout(restartQuiz, 200);
+    });
+    
+    elements.shareResult.addEventListener('click', () => {
+        addBounceEffect(elements.shareResult);
+        createMagicalParticles(elements.shareResult);
+        setTimeout(shareResult, 200);
+    });
+    
+    // Add hover effects to decorative elements
+    document.querySelectorAll('.decoration').forEach(decoration => {
+        decoration.addEventListener('click', () => {
+            addBounceEffect(decoration);
+            createMagicalParticles(decoration);
+        });
+    });
 }
 
 function toggleMusic() {
@@ -385,21 +462,26 @@ function selectAnswer(points, buttonElement) {
     // Add points to total score
     totalScore += points;
     
-    // Visual feedback
+    // Visual feedback with fun effects
     buttonElement.classList.add('selected');
+    addBounceEffect(buttonElement);
+    createMagicalParticles(buttonElement);
     
     // Disable all answer buttons
     const allAnswerBtns = elements.answersContainer.querySelectorAll('.answer-btn');
     allAnswerBtns.forEach(btn => {
         btn.disabled = true;
         btn.style.cursor = 'not-allowed';
+        if (btn !== buttonElement) {
+            btn.style.opacity = '0.5';
+        }
     });
     
     // Move to next question after a short delay
     setTimeout(() => {
         currentQuestionIndex++;
         loadQuestion();
-    }, 1000);
+    }, 1500);
 }
 
 function showResults() {
@@ -412,10 +494,16 @@ function showResults() {
     // Switch to results section
     switchSection('results');
     
+    // Add fun effects to results
+    setTimeout(() => {
+        addFloatingHearts(elements.confettiContainer);
+        createMagicalParticles(sections.results);
+    }, 500);
+    
     // Animate score counter
     animateScore(compatibilityPercentage);
     
-    // Show compatibility title
+    // Show compatibility title with bounce effect
     showCompatibilityTitle(compatibilityPercentage);
     
     // Show greeting message
