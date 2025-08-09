@@ -615,7 +615,7 @@ function shareResult() {
     
     const shareText = `🎭 I just took the Rakhi Compatibility Test and scored ${score}%! Find out how well you know your sibling too! 
 
-Try it yourself: ${deployedUrl}
+Try it yourself: https://rakhimatch.netlify.app/
 
 #RakshaBindhan #SiblingLove #RakhiTest`;
     
